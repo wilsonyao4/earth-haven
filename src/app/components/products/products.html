@@ -1,0 +1,66 @@
+<div class="bg-cream py-5 mb-5 border-bottom leaf-pattern">
+    <div class="container text-center">
+        <h6 class="text-success text-uppercase fw-bold mb-2">What We Offer</h6>
+        <h1 class="display-5 fw-bold text-dark">Products & Services</h1>
+        <p class="lead text-muted mt-3">Fresh organic produce and sustainable services for your healthy lifestyle</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold text-dark mb-3">Our Products</h2>
+        <p class="text-muted">100% organic, certified, and delivered fresh</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        @for (product of products; track product.id) {
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100 position-relative">
+                    @if (product.featured) {
+                        <span class="badge bg-success position-absolute top-0 end-0 m-2">Featured</span>
+                    }
+                    <div class="card-body text-center p-4">
+                        <div class="bg-cream rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 100px; height: 100px;">
+                            <span class="fs-1">{{ product.image }}</span>
+                        </div>
+                        <span class="badge bg-light text-dark border mb-2">{{ product.category }}</span>
+                        <h5 class="fw-bold mb-2">{{ product.name }}</h5>
+                        <p class="text-muted small mb-3">{{ product.description }}</p>
+                        <h4 class="fw-bold text-success mb-0">{{ product.price }}</h4>
+                        <button class="btn btn-success btn-sm rounded-pill mt-3 w-100">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="bg-cream py-5 border-top border-bottom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold text-dark mb-3">Our Services</h2>
+            <p class="text-muted">Beyond products, we offer solutions for your organic lifestyle</p>
+        </div>
+
+        <div class="row g-4">
+            @for (service of services; track service.title) {
+                <div class="col-md-6 col-lg-3">
+                    <div class="bg-white p-4 rounded-3 shadow-sm border-bottom border-4 border-success h-100 text-center">
+                        <div class="mb-3">
+                            <span class="fs-1">{{ service.icon }}</span>
+                        </div>
+                        <h5 class="fw-bold mb-2">{{ service.title }}</h5>
+                        <p class="text-muted small mb-0">{{ service.description }}</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 text-center">
+    <h3 class="fw-bold mb-4">Ready to Start Your Organic Journey?</h3>
+    <a routerLink="/" class="btn btn-success btn-lg rounded-pill px-5">Get Started</a>
+</div>
+
